@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Administrativo - Danielle Rabello Arquitetura</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo-link" style="text-decoration: none;">
+                <div class="logo">
+                    <img src="/a/108b9bf5-aa01-46dd-9371-f900f0e094fc" alt="Logo Dani Rabello Arquitetura" loading="lazy" decoding="async">
+                    <h1>Danielle Rabello</h1>
+                </div>
+            </a>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="index.html#home">Início</a></li>
+                    <li><a href="index.html#listen">Escuta</a></li>
+                    <li><a href="portfolio.html">Portfólio</a></li>
+                    <li><a href="index.html#contact">Contato</a></li>
+                    <li><a href="index.html#about">Sobre</a></li>
+                    <!-- Optionally hide this link when logged in, handled by JS -->
+                </ul>
+            </nav>
+            <button class="hamburger-menu" aria-label="Toggle navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="admin-login-section container">
+            <h2>Área Administrativa</h2>
+            <p>
+                Esta área é destinada para demonstração de funcionalidades administrativas.
+                <br>
+                <strong>Credenciais de Demonstração:</strong><br>
+                Email: <code>danirabello.arq@gmail.com</code><br>
+                Senha: <code>admin123</code>
+            </p>
+            <p class="disclaimer">
+                <strong>Atenção:</strong> Esta é uma implementação de front-end para fins demonstrativos.
+                Para um sistema de autenticação e gestão de senhas seguro e persistente,
+                um robusto sistema de backend com banco de dados é indispensável.
+                As alterações de senha aqui não serão salvas permanentemente.
+            </p>
+
+            <!-- Login Form -->
+            <form id="admin-login-form" class="admin-login-form">
+                <input type="email" id="admin-email" placeholder="Email" required>
+                <input type="password" id="admin-password" placeholder="Senha" required>
+                <button type="submit" class="button">Entrar</button>
+                <p id="login-message"></p>
+            </form>
+
+            <!-- Admin Panel (hidden until login) -->
+            <div id="admin-panel" class="admin-panel" style="display: none;">
+                <h3>Bem-vindo, Administrador!</h3>
+                <p>Aqui você poderia gerenciar o conteúdo do portfólio (funcionalidade de backend não incluída).</p>
+
+                <h4>Alterar Senha</h4>
+                <form id="change-password-form" class="change-password-form">
+                    <input type="password" id="current-password" placeholder="Senha Atual" required>
+                    <input type="password" id="new-password" placeholder="Nova Senha (min. 6 caracteres)" required>
+                    <input type="password" id="confirm-new-password" placeholder="Confirmar Nova Senha" required>
+                    <button type="submit" class="button">Alterar Senha</button>
+                    <p id="password-change-message"></p>
+                </form>
+
+                <button id="logout-button" class="button">Sair</button>
+            </div>
+            
+            <a href="index.html" class="button">Voltar para a Página Inicial</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Danielle Rabello Arquitetura. Todos os direitos reservados.</p>
+            <a href="admin.html" class="admin-login-link">Login Administrativo</a>
+        </div>
+    </footer>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Danielle Rabello Arquitetura</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo-link" style="text-decoration: none;">
+                <div class="logo">
+                    <img src="/a/108b9bf5-aa01-46dd-9371-f900f0e094fc" alt="Logo Dani Rabello Arquitetura" loading="lazy" decoding="async">
+                    <h1>Danielle Rabello</h1>
+                </div>
+            </a>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="index.html#home">Início</a></li>
+                    <li><a href="index.html#listen">Escuta</a></li>
+                    <li><a href="portfolio.html">Portfólio</a></li>
+                    <li><a href="index.html#contact">Contato</a></li>
+                    <li><a href="index.html#about">Conheça Mais</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger-menu" aria-label="Toggle navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="portfolio-page-section container">
+            <h2>Nosso Portfólio</h2>
+            <div class="portfolio-filters">
+                <button class="button active" data-filter="all">Todos</button>
+                <button class="button" data-filter="residencial">Residencial</button>
+                <button class="button" data-filter="comercial">Comercial</button>
+                <button class="button" data-filter="interiores">Interiores</button>
+            </div>
+
+            <div class="portfolio-gallery">
+                <!-- Residencial -->
+                <div class="portfolio-gallery-item" data-category="residencial">
+                    <img src="/a/f52796e6-f567-4e94-8742-c5163e7208d3" alt="Projeto Residencial" loading="lazy" decoding="async">
+                    <h3>Residencial Urbano</h3>
+                    <p>Um lar moderno com foco em integração e iluminação natural.</p>
+                </div>
+                <div class="portfolio-gallery-item" data-category="residencial">
+                    <img src="portfolio_res_kitchen.png" alt="Cozinha Residencial Moderna" loading="lazy" decoding="async">
+                    <h3>Cozinha Planejada</h3>
+                    <p>Cozinha moderna com ilha central e acabamentos de alta qualidade.</p>
+                </div>
+                <div class="portfolio-gallery-item" data-category="residencial">
+                    <img src="portfolio_ext_garden.png" alt="Paisagismo de Jardim" loading="lazy" decoding="async">
+                    <h3>Jardim Contemporâneo</h3>
+                    <p>Projeto de paisagismo que integra lazer e natureza.</p>
+                </div>
+                <div class="portfolio-gallery-item" data-category="residencial">
+                    <img src="portfolio_res_bathroom.png" alt="Banheiro Minimalista" loading="lazy" decoding="async">
+                    <h3>Banheiro Spa</h3>
+                    <p>Banheiro minimalista com banheira de imersão e materiais nobres.</p>
+                </div>
+
+                <!-- Comercial -->
+                <div class="portfolio-gallery-item" data-category="comercial">
+                    <img src="/a/c128c89b-81d2-43ce-9a84-6997b713dd1" alt="Projeto Comercial" loading="lazy" decoding="async">
+                    <h3>Espaço Comercial Criativo</h3>
+                    <p>Design inovador para um ambiente de trabalho colaborativo.</p>
+                </div>
+                <div class="portfolio-gallery-item" data-category="comercial">
+                    <img src="portfolio_com_exterior.png" alt="Edifício Corporativo Moderno" loading="lazy" decoding="async">
+                    <h3>Fachada Corporativa</h3>
+                    <p>Edifício comercial com fachada de vidro e design imponente.</p>
+                </div>
+                <div class="portfolio-gallery-item" data-category="comercial">
+                    <img src="portfolio_com_store.png" alt="Interior de Loja Boutique" loading="lazy" decoding="async">
+                    <h3>Loja Conceito</h3>
+                    <p>Interior de boutique com iluminação e expositores sofisticados.</p>
+                </div>
+
+                <!-- Interiores -->
+                <div class="portfolio-gallery-item" data-category="interiores">
+                    <img src="/a/035b8003-997a-42f0-9286-9ac6460e4879" alt="Projeto de Interiores" loading="lazy" decoding="async">
+                    <h3>Interiores Elegantes</h3>
+                    <p>Renovação de interiores com paleta de cores neutras.</p>
+                </div>
+                <div class="portfolio-gallery-item" data-category="interiores">
+                    <img src="portfolio_int_bedroom.png" alt="Quarto de Casal Aconchegante" loading="lazy" decoding="async">
+                    <h3>Suíte Master</h3>
+                    <p>Quarto de casal com design que une conforto e elegância.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Danielle Rabello Arquitetura. Todos os direitos reservados.</p>
+            <a href="admin.html" class="admin-login-link">Login Administrativo</a>
+        </div>
+    </footer>
+
+    <script type="module" src="portfolio.js"></script>
+    <script>
+        // Inline script to ensure hamburger menu works on this page too
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburgerButton = document.querySelector('.hamburger-menu');
+            const navMenu = document.querySelector('.navigation');
+
+            if(hamburgerButton && navMenu) {
+                hamburgerButton.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    hamburgerButton.classList.toggle('active');
+                    document.body.classList.toggle('no-scroll');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

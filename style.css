@@ -1,0 +1,955 @@
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: #f0f0f0; /* Light text for dark background */
+    background-color: #121212; /* Dark background */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Tipografia */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: #daa520; /* Gold color */
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 40px; /* Reduced margin for better separation */
+    min-height: 1.2em; /* Added to prevent layout shift during typewriter effect */
+    letter-spacing: -0.5px; /* Slight negative letter spacing for better look */
+}
+
+h3 {
+    font-size: 1.8em;
+}
+
+p {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    line-height: 1.7; /* Slightly increased line height for better readability */
+    color: #ccc; /* Lighter grey for paragraphs */
+}
+
+a {
+    color: #daa520; /* Gold color */
+    text-decoration: none;
+}
+
+.portfolio-link {
+    text-decoration: none;
+    color: inherit;
+    display: block; /* Make the anchor a block element to contain the item */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-link:hover {
+    text-decoration: none;
+    transform: translateY(-8px); /* More noticeable lift */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6); /* Stronger shadow on hover */
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.button {
+    display: inline-block;
+    background-color: #daa520; /* Gold color */
+    color: #121212; /* Dark text */
+    padding: 12px 25px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 0.5px; /* Subtle letter spacing */
+    border: 1px solid #daa520;
+}
+
+.button:hover {
+    background-color: transparent;
+    color: #daa520; /* Gold text on hover */
+    transform: translateY(-2px); /* Subtle lift on hover */
+    text-decoration: none;
+}
+
+/* Header */
+.header {
+    background-color: #1a1a1a; /* Slightly lighter dark shade */
+    padding: 20px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5); /* Adjusted for dark bg */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* Add relative positioning */
+}
+
+.header .logo {
+    display: flex;
+    align-items: center;
+}
+
+.header .logo img {
+    height: 50px;
+    margin-right: 10px;
+}
+
+.header .logo h1 {
+    font-size: 1.8em;
+    margin: 0;
+    color: #daa520; /* Gold color */
+    font-family: 'Roboto', sans-serif; /* Use Roboto for company name for a modern feel */
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.navigation ul {
+    list-style: none;
+    display: flex;
+}
+
+.navigation ul li {
+    margin-left: 30px;
+}
+
+.navigation ul li a {
+    font-weight: bold;
+    color: #f0f0f0; /* Light text */
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+}
+
+.navigation ul li a:hover {
+    color: #daa520; /* Gold color on hover */
+    text-decoration: none;
+}
+
+/* Hamburger Menu */
+.hamburger-menu {
+    display: none; /* Hidden by default */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+}
+
+.hamburger-menu .bar {
+    display: block;
+    width: 28px; /* Slightly larger */
+    height: 3px;
+    background-color: #f0f0f0; /* Light bars for dark bg */
+    margin: 6px 0; /* More spacing between bars */
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.hamburger-menu.active .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger-menu.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.active .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Hero Section */
+.hero-section {
+    background: url('hero_background.png') no-repeat center center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 120px 20px; /* Reduced padding */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh; /* Use viewport height for better scaling */
+    position: relative;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.1); /* Subtle shadow for hero, slightly stronger */
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7); /* Slightly darker overlay for better text contrast */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+}
+
+.hero-content h2 {
+    font-size: 3.5em;
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    letter-spacing: -1px; /* Tighter letter spacing for large titles */
+}
+
+.hero-content p {
+    font-size: 1.4em;
+    margin-bottom: 30px;
+    color: #eee;
+}
+
+/* Seções de Conteúdo */
+section {
+    padding: 80px 0; /* Reduced padding for more breathing room */
+    background-color: #1a1a1a; /* Dark background for sections */
+    margin-bottom: 0; /* Removed bottom margin */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4); /* Consistent, softer shadow */
+    border-radius: 10px; /* Slightly more rounded corners for sections */
+    overflow: hidden; /* Ensures shadows look good */
+    border: 1px solid #2a2a2a; /* Subtle border for separation */
+}
+
+main > section:not(:first-child) {
+    margin-top: 40px;
+}
+
+.about-section {
+    text-align: center;
+}
+
+.about-section p {
+    max-width: 800px;
+    margin: 0 auto 15px auto;
+}
+
+/* New Listen Section Styles */
+.listen-section {
+    padding: 80px 0;
+    background-color: #222; /* Slightly darker background to differentiate */
+}
+
+.listen-content {
+    display: flex;
+    flex-direction: row; /* Image on left, text on right */
+    gap: 40px;
+    align-items: center; /* Vertically align content */
+    max-width: 1000px; /* Constrain width for better readability */
+    margin: 0 auto;
+}
+
+.listen-image {
+    flex: 1; /* Takes one part of the space */
+    min-width: 300px; /* Ensure image doesn't get too small */
+}
+
+.listen-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    display: block;
+}
+
+.listen-text {
+    flex: 1.5; /* Takes 1.5 parts of the space, giving more room to text */
+    text-align: left;
+}
+
+.listen-text h2 {
+    font-size: 2.2em;
+    text-align: left; /* Align title to left */
+    margin-bottom: 20px;
+    color: #daa520;
+    min-height: unset; /* Override global h2 min-height for this context */
+    letter-spacing: unset; /* Override global h2 letter-spacing */
+}
+
+.listen-text p {
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+.listen-text .button {
+    margin-top: 15px;
+}
+
+/* New: Services Section */
+.services-section {
+    padding: 80px 0;
+    background-color: #1a1a1a;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.service-card {
+    background: #222;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.service-card h3 {
+    color: #daa520;
+    margin-bottom: 12px;
+}
+
+/* End Listen Section Styles */
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.portfolio-item {
+    background-color: #222; /* Darker card background */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5); /* More pronounced shadow for cards */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    border: 1px solid #333; /* Subtle border */
+    display: flex; /* Make it a flex container */
+    flex-direction: column; /* Stack image and content vertically */
+    height: 100%; /* Ensure all items in a row have the same height */
+}
+
+.portfolio-item:hover {
+    transform: translateY(-8px); /* More noticeable lift */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6); /* Stronger shadow on hover */
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.portfolio-item-content {
+    padding: 0 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Allow content to grow and fill space */
+}
+
+.portfolio-item h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #daa520; /* Gold color */
+}
+
+.portfolio-item p {
+    font-size: 1em;
+    color: #ccc;
+    padding: 0; /* Remove padding from p itself */
+    flex-grow: 1; /* Allow paragraph to take up remaining space */
+}
+
+.view-more-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Portfolio Page Specific Styles */
+.portfolio-page-section {
+    padding: 60px 0;
+}
+
+.portfolio-filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Space between filters */
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.portfolio-filters .button {
+    background-color: transparent;
+    color: #daa520;
+    border: 1px solid #daa520;
+    padding: 10px 20px;
+}
+
+.portfolio-filters .button.active,
+.portfolio-filters .button:hover {
+    background-color: #daa520;
+    color: #121212;
+    transform: none; /* Override default button hover effect */
+}
+
+.portfolio-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.portfolio-gallery-item {
+    background-color: #222;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    text-align: center;
+    padding-bottom: 20px;
+    border: 1px solid #333;
+    display: none; /* Hidden by default for filtering */
+}
+
+.portfolio-gallery-item.show {
+    display: block; /* Shown by filter */
+}
+
+.portfolio-gallery-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.portfolio-gallery-item h3 {
+    font-size: 1.4em;
+    margin-bottom: 8px;
+    color: #daa520;
+}
+
+.portfolio-gallery-item p {
+    font-size: 0.95em;
+    color: #ccc;
+    padding: 0 15px;
+}
+
+/* Contact Section - New Layout */
+.contact-section {
+    padding: 80px 0;
+    background-color: #1a1a1a; /* Main section background */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #2a2a2a;
+    text-align: left; /* Override default center alignment */
+}
+
+.contact-section h2 {
+    font-size: 2em; /* Smaller h2 for sub-sections */
+    text-align: left; /* Align titles to left within panels */
+    margin-bottom: 20px;
+    color: #daa520; /* Gold for titles */
+    min-height: unset; /* Remove min-height from global h2 */
+    letter-spacing: unset; /* Remove letter-spacing from global h2 */
+}
+
+.contact-section p {
+    text-align: left; /* Align paragraphs to left within panels */
+    max-width: none; /* Remove max-width constraint from global p */
+    margin-bottom: 15px; /* Restore default paragraph margin-bottom */
+}
+
+.contact-content {
+    display: flex;
+    gap: 40px; /* Space between left and right columns */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    align-items: flex-start; /* Align items to the top */
+}
+
+.contact-left,
+.contact-right {
+    flex: 1; /* Both take equal space */
+    min-width: 300px; /* Minimum width before wrapping */
+    background-color: #222; /* Slightly lighter dark panel background */
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    border: 1px solid #333;
+}
+
+.contact-left {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Override contact form centering */
+.contact-form {
+    max-width: 100%; /* Take full width of its parent */
+    margin: 0; /* Remove auto margin */
+    align-items: flex-start; /* Align inputs to the left */
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    padding: 15px;
+    border: 1px solid #444; /* Darker border */
+    border-radius: 5px;
+    font-size: 1em;
+    width: 100%;
+    transition: border-color 0.3s ease;
+    background-color: #2a2a2a;
+    color: #f0f0f0;
+    text-align: left; /* Changed from center to left */
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #daa520; /* Highlight on focus */
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    cursor: pointer;
+    border: none;
+    font-size: 1.1em;
+}
+
+/* New: Contact Options */
+.contact-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Space between contact option buttons */
+    margin-top: 25px; /* Space below "Fale Conosco" p */
+    margin-bottom: 40px; /* Space before location/hours */
+}
+
+/* New: Styles for specific contact options */
+.contact-option-instagram,
+.contact-option-email {
+    background-color: #eee; /* Very light grey background */
+    color: #121212; /* Dark text */
+    border-color: #ddd; /* Lighter border */
+}
+
+.contact-option-instagram:hover,
+.contact-option-email:hover {
+    background-color: #e0e0e0; /* Slightly darker on hover */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2); /* Softer shadow for light elements */
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+.contact-option {
+    display: flex;
+    align-items: center;
+    background-color: #2a2a2a; /* Lighter background for options */
+    padding: 15px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #f0f0f0; /* Light text for options */
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    border: 1px solid #3a3a3a;
+}
+
+.contact-option img {
+    width: 28px; /* Size of the social icons */
+    height: 28px;
+    margin-right: 15px;
+    object-fit: contain;
+}
+
+.contact-option:hover {
+    background-color: #333; /* Slightly darker on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+    text-decoration: none;
+}
+
+.contact-option.primary-option {
+    background-color: #25D366; /* WhatsApp green */
+    color: #fff;
+    border-color: #25D366;
+}
+
+.contact-option.primary-option:hover {
+    background-color: #1DA851; /* Darker green on hover */
+    border-color: #1DA851;
+    box-shadow: 0 8px 15px rgba(37, 211, 102, 0.4); /* Green shadow */
+}
+
+/* Location and Hours */
+.location-hours {
+    margin-top: 20px; /* Space after contact options */
+}
+
+.location-hours h3 {
+    font-size: 1.5em; /* Smaller h3 for sub-titles */
+    color: #daa520; /* Gold for titles */
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.location-hours p {
+    font-size: 1em;
+    color: #ccc;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* Old contact social icons and details styles - Hide them */
+.contact-social-icons,
+.contact-details {
+    display: none;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a;
+    color: #ccc;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 60px; /* Increased margin-top for footer */
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* New: Admin Login Link in Footer */
+.admin-login-link {
+    display: block; /* Make it a block to be on its own line if needed */
+    margin-top: 10px; /* Space above copyright */
+    color: rgba(255, 255, 255, 0.3); /* Very faint white color */
+    font-weight: normal; /* Less bold */
+    transition: color 0.3s ease;
+    text-decoration: none; /* No underline by default */
+    font-size: 0.8em; /* Smaller font size */
+}
+
+.admin-login-link:hover {
+    color: #daa520; /* Gold on hover for discoverability */
+    text-decoration: none; /* Keep no underline on hover */
+}
+
+/* New: Admin Login Section */
+.admin-login-section {
+    text-align: center;
+    padding: 100px 20px;
+    background-color: #1a1a1a;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    border-radius: 10px;
+    margin-top: 60px;
+    border: 1px solid #2a2a2a;
+    display: flex; /* Use flexbox for layout of login/panel */
+    flex-direction: column;
+    align-items: center; /* Center content */
+    justify-content: center;
+    min-height: 500px; /* Ensure enough height for content */
+}
+
+.admin-login-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 25px;
+    color: #daa520;
+    text-align: center;
+}
+
+.admin-login-section p {
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+    font-size: 1.1em;
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.admin-login-section .button {
+    margin-top: 30px;
+}
+
+/* Login Form Specific Styles */
+.admin-login-form,
+.change-password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 30px;
+}
+
+.admin-login-form input[type="email"],
+.admin-login-form input[type="password"],
+.change-password-form input[type="password"] {
+    padding: 15px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+    color: #f0f0f0;
+    font-size: 1em;
+    text-align: center;
+}
+
+.admin-login-form input[type="email"]::placeholder,
+.admin-login-form input[type="password"]::placeholder,
+.change-password-form input[type="password"]::placeholder {
+    color: #888;
+}
+
+.admin-login-form input:focus,
+.change-password-form input:focus {
+    outline: none;
+    border-color: #daa520;
+}
+
+.login-message,
+.password-change-message {
+    margin-top: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.admin-panel {
+    display: none; /* Hidden by default */
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+.admin-panel h3 {
+    font-size: 1.8em;
+    color: #daa520;
+    margin-bottom: 25px;
+}
+
+.admin-panel .button {
+    margin-top: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: row; /* Keep logo and hamburger on one line */
+        justify-content: space-between; /* Space out logo and hamburger */
+    }
+
+    .header .logo {
+        margin-bottom: 0; /* Remove margin-bottom */
+    }
+
+    .hamburger-menu {
+        display: block; /* Show hamburger on mobile */
+    }
+
+    .navigation {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Initially off-screen */
+        width: 70%; /* Adjust width as needed */
+        max-width: 300px; /* Limit max width for larger screens on mobile */
+        height: 100%;
+        background-color: #1a1a1a; /* Dark menu background */
+        padding-top: 100px; /* Space for fixed header/logo */
+        box-shadow: -4px 0 15px rgba(0,0,0,0.5); /* Stronger shadow for menu */
+        transition: right 0.3s ease-in-out; /* Smooth slide transition */
+        z-index: 999;
+        display: flex;
+        justify-content: flex-start; /* Align menu items to top */
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .navigation.active {
+        right: 0; /* Slide in */
+    }
+
+    .navigation ul {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .navigation ul li {
+        margin: 15px 0; /* More spacing for mobile links */
+    }
+
+    .navigation ul li a {
+        font-size: 1.2em; /* Larger tap target */
+        padding: 10px 0;
+        display: block;
+        color: #f0f0f0; /* Light color for mobile links */
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    .hero-content h2 {
+        font-size: 2.5em;
+    }
+
+    .hero-content p {
+        font-size: 1.2em;
+    }
+
+    h2 {
+        font-size: 2em;
+        margin-bottom: 40px; /* Adjust for mobile */
+    }
+
+    /* Listen Section Responsive */
+    .listen-content {
+        flex-direction: column; /* Stack image and text vertically */
+        text-align: center;
+    }
+
+    .listen-text {
+        text-align: center; /* Center text content */
+    }
+
+    .listen-text h2 {
+        text-align: center; /* Center title */
+    }
+
+    .listen-text .button {
+        margin: 15px auto 0 auto; /* Center button */
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Portfolio Page Responsive */
+    .portfolio-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    /* Responsive adjustments for contact section */
+    .contact-content {
+        flex-direction: column; /* Stack columns vertically on mobile */
+        gap: 30px;
+    }
+
+    .contact-left,
+    .contact-right {
+        min-width: auto; /* Reset min-width for mobile */
+        width: 100%; /* Full width on mobile */
+    }
+
+    .contact-section h2,
+    .contact-section p {
+        text-align: center; /* Center align text within panels on mobile */
+    }
+
+    .contact-form {
+        align-items: center; /* Center form elements on mobile */
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        text-align: center; /* Center placeholder text on mobile */
+    }
+
+    .contact-form button {
+        align-self: center; /* Center button on mobile */
+    }
+
+    .contact-option {
+        justify-content: center; /* Center content within option buttons on mobile */
+    }
+
+    .location-hours h3,
+    .location-hours p {
+        text-align: center; /* Center align location/hours on mobile */
+    }
+
+    .admin-login-section {
+        padding: 60px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header .logo h1 {
+        font-size: 1.5em;
+    }
+
+    .hero-content h2 {
+        font-size: 2em;
+    }
+
+    .hero-content p {
+        font-size: 1em;
+    }
+
+    .button {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+
+    section {
+        padding: 60px 0; /* Further reduced padding */
+        margin-bottom: 0; /* Reduce margin on mobile */
+    }
+
+    main > section:not(:first-child) {
+        margin-top: 30px;
+    }
+
+    /* Further adjustments for smaller mobile screens if needed */
+    .contact-left,
+    .contact-right {
+        padding: 25px; /* Slightly less padding */
+    }
+
+    .contact-section h2 {
+        font-size: 1.8em;
+    }
+
+    .location-hours h3 {
+        font-size: 1.3em;
+    }
+
+    .admin-login-section {
+        padding: 40px 20px; /* Adjust padding for smaller screens */
+        min-height: unset;
+    }
+
+    .admin-login-form,
+    .change-password-form {
+        gap: 15px;
+    }
+
+    .admin-login-form input,
+    .change-password-form input {
+        padding: 12px;
+    }
+
+    .admin-login-link {
+        font-size: 0.75em; /* Even smaller on tiny screens */
+    }
+}
